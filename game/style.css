@@ -1,0 +1,109 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #1d2440; --paper: #fdf6e3; --paper2: #f6ead0; --red: #c73e2e;
+  --teal: #14665a; --gold: #d99a26; --muted: #6b6a5e;
+}
+body {
+  min-height: 100vh; display: grid; place-items: center; padding: 18px;
+  background: radial-gradient(1100px 620px at 50% -10%, #33406e 0%, #1d2440 58%, #141a30 100%);
+  font-family: Georgia, "Times New Roman", serif; color: var(--ink);
+}
+#stage { width: min(1180px, 100%); position: relative; }
+#hud { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--paper); }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand-mark {
+  font-size: 40px; font-weight: bold; color: var(--ink); background: var(--gold);
+  border-radius: 14px; padding: 8px 14px; transform: rotate(-4deg);
+  box-shadow: 0 6px 0 rgba(0,0,0,.35);
+}
+.brand h1 { font-size: 44px; letter-spacing: 3px; line-height: 1; }
+.brand p { font-family: Verdana, sans-serif; font-size: 14px; letter-spacing: 1.5px; color: #cfd4ea; margin-top: 6px; }
+.stats { display: flex; gap: 12px; }
+.stat {
+  background: rgba(253,246,227,.1); border: 1px solid rgba(253,246,227,.35);
+  border-radius: 12px; padding: 8px 16px; text-align: center; min-width: 92px;
+}
+.stat label { display: block; font-family: Verdana, sans-serif; font-size: 11px; letter-spacing: 2px; color: #cfd4ea; }
+.stat strong { font-size: 28px; }
+.lives { color: #ff7a66; letter-spacing: 3px; }
+#pips { display: flex; gap: 8px; margin: 18px 2px 14px; }
+.pip { flex: 1; height: 10px; border-radius: 99px; background: rgba(253,246,227,.22); }
+.pip.done { background: var(--teal); } .pip.failed { background: var(--red); }
+.pip.now { background: var(--gold); box-shadow: 0 0 0 2px rgba(217,154,38,.45); }
+#card {
+  background: linear-gradient(180deg, var(--paper), var(--paper2));
+  border-radius: 22px; padding: 34px 44px 30px; min-height: 380px;
+  box-shadow: 0 24px 50px rgba(0,0,0,.45), inset 0 0 0 2px rgba(29,36,64,.08);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+#instruction {
+  font-family: Verdana, sans-serif; font-size: 16px; letter-spacing: 1.2px;
+  color: var(--muted); text-transform: uppercase;
+}
+#sentence { font-size: 54px; line-height: 1.45; margin: 30px 0 8px; max-width: 1020px; }
+.word {
+  font: inherit; color: inherit; background: none; border: none; cursor: pointer;
+  padding: 2px 8px; border-radius: 12px; border-bottom: 4px dotted rgba(29,36,64,.35);
+}
+.word:hover, .word:focus-visible { background: #ffe9a8; outline: none; }
+.word.tried { color: #a49a82; text-decoration: line-through; cursor: default; border-bottom-color: transparent; }
+.word.caught { background: #ffd9d2; color: var(--red); border-bottom: 4px solid var(--red); font-weight: bold; }
+.word.fixed { background: #cdeadd; color: var(--teal); border-bottom: 4px solid var(--teal); font-weight: bold; }
+#repair { margin-top: 18px; }
+.repair-label { font-family: Verdana, sans-serif; font-size: 14px; letter-spacing: 2px; color: var(--red); font-weight: bold; }
+#repair-word { font-size: 64px; letter-spacing: 10px; margin: 10px 0 16px; font-weight: bold; }
+#repair-word .gap {
+  display: inline-block; min-width: 58px; color: var(--red);
+  border-bottom: 6px solid var(--red); background: #ffd9d2; border-radius: 10px;
+}
+#tiles { display: flex; gap: 14px; justify-content: center; }
+.tile {
+  width: 76px; height: 76px; font-size: 40px; font-family: Georgia, serif; font-weight: bold;
+  background: var(--ink); color: var(--paper); border: none; border-radius: 16px; cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,.4);
+}
+.tile:hover, .tile:focus-visible { background: var(--teal); outline: none; transform: translateY(-2px); }
+#message { font-size: 24px; font-style: italic; color: #45443a; margin-top: 24px; min-height: 34px; max-width: 980px; }
+#actions { margin-top: 18px; }
+.big-button {
+  font-family: Verdana, sans-serif; font-size: 20px; font-weight: bold; letter-spacing: 1px;
+  background: var(--red); color: #fff; border: none; border-radius: 99px;
+  padding: 16px 42px; cursor: pointer; box-shadow: 0 7px 0 #8e2a1e;
+}
+.big-button:hover, .big-button:focus-visible { background: #da4a38; outline: none; }
+#howto {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px;
+}
+#howto div {
+  background: rgba(253,246,227,.1); border: 1px solid rgba(253,246,227,.3);
+  border-radius: 14px; padding: 14px 18px; color: var(--paper);
+}
+#howto b { display: block; font-family: Verdana, sans-serif; font-size: 14px; letter-spacing: 2px; color: var(--gold); margin-bottom: 5px; }
+#howto span { font-size: 18px; line-height: 1.35; }
+#overlay {
+  position: absolute; inset: -6px; display: grid; place-items: center;
+  background: rgba(20,26,48,.72); border-radius: 26px; z-index: 5;
+}
+#overlay[hidden] { display: none; }
+#overlay-box {
+  background: linear-gradient(180deg, var(--paper), var(--paper2)); border-radius: 22px;
+  padding: 42px 56px; text-align: center; max-width: 860px; width: calc(100% - 80px);
+  box-shadow: 0 24px 50px rgba(0,0,0,.5);
+}
+.kicker { font-family: Verdana, sans-serif; font-size: 14px; letter-spacing: 3px; color: var(--red); font-weight: bold; }
+#overlay-title { font-size: 66px; margin: 12px 0; }
+#overlay-body { font-size: 25px; line-height: 1.5; color: #45443a; }
+#overlay-body b { color: var(--red); }
+#overlay-extra { margin: 20px 0 6px; }
+.recap { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+.recap span {
+  font-family: Verdana, sans-serif; font-size: 16px; padding: 7px 13px; border-radius: 99px;
+  background: #cdeadd; color: var(--teal); font-weight: bold;
+}
+.recap span.missed { background: #ffd9d2; color: var(--red); }
+.keys { font-family: Verdana, sans-serif; font-size: 13px; color: var(--muted); margin-top: 16px; letter-spacing: .5px; }
+@media (max-width: 760px) {
+  .brand h1 { font-size: 30px; } #sentence { font-size: 36px; }
+  #howto { grid-template-columns: 1fr; } .stats { flex-wrap: wrap; }
+  #card { padding: 26px 20px; } #overlay-title { font-size: 44px; }
+}
