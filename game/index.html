@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Letter Lies — catch the impostor word</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div class="brand"><span class="brand-mark">Aa</span>
+      <div><h1>ONE LETTER LIES</h1><p>12 sentences · 1 impostor word each · 3 lives</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>CASE</label><strong id="stat-case">–/12</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="stat-score">0</strong></div>
+      <div class="stat"><label>STREAK</label><strong id="stat-streak">0</strong></div>
+      <div class="stat"><label>LIVES</label><strong id="stat-lives" class="lives">♥♥♥</strong></div>
+    </div>
+  </header>
+
+  <div id="pips" aria-label="progress"></div>
+
+  <section id="card">
+    <p id="instruction">Every sentence below hides one word sabotaged by a single changed letter.</p>
+    <p id="sentence" aria-live="polite"></p>
+    <div id="repair" hidden>
+      <p class="repair-label">REPAIR THE IMPOSTOR — WHICH LETTER BELONGS HERE?</p>
+      <div id="repair-word"></div>
+      <div id="tiles"></div>
+    </div>
+    <p id="message" aria-live="polite"></p>
+    <div id="actions"></div>
+  </section>
+
+  <footer id="howto">
+    <div><b>1 · ACCUSE</b><span>Click the word that makes the sentence absurd.</span></div>
+    <div><b>2 · REPAIR</b><span>Pick the one true letter that fixes it.</span></div>
+    <div><b>3 · SCORE</b><span>100 points a case, +25 per streak. Wrong clicks cost a life.</span></div>
+  </footer>
+
+  <section id="overlay" hidden>
+    <div id="overlay-box">
+      <p class="kicker" id="overlay-kicker">A WORD GAME OF ONE-LETTER SABOTAGE</p>
+      <h2 id="overlay-title">One Letter Lies</h2>
+      <p id="overlay-body"></p>
+      <div id="overlay-extra"></div>
+      <button id="overlay-button" class="big-button">Start investigating</button>
+      <p class="keys">Mouse or touch to accuse and repair · Enter confirms · R restarts at the end</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="ui.js"></script>
+</body>
+</html>
